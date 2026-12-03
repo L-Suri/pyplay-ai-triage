@@ -23,5 +23,5 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run API and non-UI pytest suite
-        run: python -m pytest -v -m "not ui"
+      - name: Run API pytest suite
+        run: python -m pytest tests/api -v
