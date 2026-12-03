@@ -1,0 +1,31 @@
+{
+  "customer": {
+    "id": "CUST-8841",
+    "tier": "GOLD",
+    "active": true
+  },
+  "orders": [
+    {
+      "order_id": "ORD-101",
+      "status": "DELIVERED",
+      "items": [
+        {"sku": "LAPTOP-PRO", "qty": 1, "price": 1200.00},
+        {"sku": "USB-C-HUB", "qty": 2, "price": 45.00}
+      ]
+    },
+    {
+      "order_id": "ORD-102",
+      "status": "CANCELLED",
+      "items": [
+        {"sku": "MONITOR-4K", "qty": 1, "price": 450.00}
+      ]
+    },
+    {
+      "order_id": "ORD-103",
+      "status": "DELIVERED",
+      "items": [
+        {"sku": "MECHANICAL-KB", "qty": 1, "price": 150.00}
+      ]
+    }
+  ]
+}
