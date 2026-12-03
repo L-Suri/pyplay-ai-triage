@@ -18,4 +18,4 @@ def test_pom_part1_empty_title_shows_error(page: Page) -> None:
 
     triage.add_issue("")
     expect(triage.status_banner).to_have_attribute("data-state", "error")
-    expect(triage.status_banner).to_contain_text("Issue title is required.")
+    expect(triage.status_banner).to_contain_text("Please enter an issue title.")
