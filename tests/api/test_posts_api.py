@@ -1,4 +1,5 @@
-﻿from utils.api_client import ApiClient
+﻿from utils.config import settings
+from utils.api_client import ApiClient
 
 BASE_URL = "https://jsonplaceholder.typicode.com"
 
@@ -41,3 +42,4 @@ def test_create_post_returns_created_resource():
     assert data["body"] == payload["body"]
     assert data["userId"] == payload["userId"]
     assert isinstance(data["id"], int)
+
