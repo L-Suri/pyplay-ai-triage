@@ -1,5 +1,7 @@
 ﻿# PyPlay-AI-Triage
 
+[![Tests](https://github.com/L-Suri/pyplay-ai-triage/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/L-Suri/pyplay-ai-triage/actions/workflows/tests.yml)
+
 A Python quality engineering and test automation portfolio project combining **Pytest**, **Playwright** (Page Object Model), **REST API testing** (`requests`), and **environment-driven configuration** (`python-dotenv`).
 
 ## Project Documentation & Work Tracking
