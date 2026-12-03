@@ -1,4 +1,4 @@
-from utils.api_client import ApiClient
+﻿from utils.api_client import ApiClient
 
 BASE_URL = "https://jsonplaceholder.typicode.com"
 
@@ -25,13 +25,15 @@ def test_filter_posts_by_user_id():
     posts = response.json()
     assert len(posts) > 0
     assert all(post["userId"] == 1 for post in posts)
-def test_create_post_returns_created_resource(api_client):
+
+def test_create_post_returns_created_resource():
+    client = ApiClient(settings.api_base_url, timeout=settings.request_timeout)
     payload = {
         "title": "QA Automation Post",
         "body": "Validating POST request schema and status code",
         "userId": 1,
     }
-    response = api_client.post("/posts", json=payload)
+    response = client.post("/posts", json=payload)
 
     assert response.status_code == 201
     data = response.json()
