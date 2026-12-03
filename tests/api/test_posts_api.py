@@ -25,3 +25,17 @@ def test_filter_posts_by_user_id():
     posts = response.json()
     assert len(posts) > 0
     assert all(post["userId"] == 1 for post in posts)
+def test_create_post_returns_created_resource(api_client):
+    payload = {
+        "title": "QA Automation Post",
+        "body": "Validating POST request schema and status code",
+        "userId": 1,
+    }
+    response = api_client.post("/posts", json=payload)
+
+    assert response.status_code == 201
+    data = response.json()
+    assert data["title"] == payload["title"]
+    assert data["body"] == payload["body"]
+    assert data["userId"] == payload["userId"]
+    assert isinstance(data["id"], int)
