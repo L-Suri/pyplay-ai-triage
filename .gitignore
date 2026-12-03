@@ -3,4 +3,4 @@ __pycache__/
 .pytest_cache/
 .env
 reports/
-*.html
+*.htmlai_test_automation_30_day_plan.xlsx
