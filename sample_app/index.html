@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Playwright UI Practice Lab</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; }
+    .panel { border: 1px solid #ccc; border-radius: 6px; padding: 14px; margin-bottom: 16px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    input, select, button { padding: 6px 10px; }
+    li { margin-bottom: 6px; }
+    .status-error { color: #a40000; font-weight: bold; }
+    .status-success { color: #0b5d1e; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Playwright UI Practice Lab</h1>
+  <p>Use this page to practice locators, form interactions, filtering, and auto-waiting.</p>
+
+  <div class="panel">
+    <h2>1. Create Issue</h2>
+    <div class="row">
+      <label for="issue-input">Issue Title</label>
+      <input id="issue-input" type="text" placeholder="Enter issue title" />
+      <label for="severity-select">Severity</label>
+      <select id="severity-select">
+        <option value="Low">Low</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button id="add-btn" type="button" onclick="addIssue()">Add Issue</button>
+    </div>
+    <p id="status-msg" role="status" data-state="idle">Ready for input.</p>
+  </div>
+
+  <div class="panel">
+    <h2>2. Filter &amp; Manage Issues</h2>
+    <div class="row">
+      <label for="filter-select">Filter Status</label>
+      <select id="filter-select" onchange="renderIssues()">
+        <option value="All" selected>All</option>
+        <option value="Open">Open</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+      <button id="clear-btn" type="button" onclick="clearIssues()">Clear All</button>
+    </div>
+    <ul id="issue-list"></ul>
+  </div>
+
+  <script>
+    const issues = [];
+
+    function setStatus(message, state) {
+      const status = document.getElementById("status-msg");
+      status.textContent = message;
+      status.dataset.state = state;
+      status.className = state === "error" ? "status-error" : "status-success";
+    }
+
+    function addIssue() {
+      const input = document.getElementById("issue-input");
+      const severity = document.getElementById("severity-select").value;
+      const title = input.value.trim();
+      if (!title) {
+        setStatus("Please enter an issue title.", "error");
+        return;
+      }
+      issues.push({ id: Date.now() + Math.random(), title, severity, status: "Open" });
+      input.value = "";
+      setStatus("Added: " + title + " [" + severity + "]", "success");
+      renderIssues();
+    }
+
+    function toggleStatus(id) {
+      const item = issues.find((x) => x.id === id);
+      if (!item) return;
+      item.status = item.status === "Open" ? "Resolved" : "Open";
+      setStatus("Updated " + item.title + " to " + item.status, "success");
+      renderIssues();
+    }
+
+    function clearIssues() {
+      issues.length = 0;
+      setStatus("Cleared all issues.", "success");
+      renderIssues();
+    }
+
+    function renderIssues() {
+      const filter = document.getElementById("filter-select").value;
+      const list = document.getElementById("issue-list");
+      list.innerHTML = "";
+      const visible = issues.filter((item) => filter === "All" || item.status === filter);
+      for (const item of visible) {
+        const li = document.createElement("li");
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = item.title + " (" + item.severity + " - " + item.status + ") ";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = item.status === "Open" ? "Resolve" : "Reopen";
+        btn.onclick = () => toggleStatus(item.id);
+        li.appendChild(labelSpan);
+        li.appendChild(btn);
+        list.appendChild(li);
+      }
+    }
+  </script>
+</body>
+</html>
