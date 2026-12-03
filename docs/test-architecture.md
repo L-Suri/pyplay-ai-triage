@@ -22,6 +22,6 @@
 * **Test Execution:** Run the full suite from the project root with `python -m pytest -v`.
 
 ## Jira-Style Tracking Workflow on GitHub
-* **Tickets / Tasks:** Track each milestone or bug fix as a [GitHub Issue](https://docs.github.com/en/issues) labeled by day and layer (for example, `day-5`, `api`, `ui`).
-* **Board View:** Organize work across `Backlog`, `In Progress`, `In Review / Testing`, and `Done` using [GitHub Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects).
-* **Commit Traceability:** Reference issue numbers in commit messages or PRs so reviewers can trace requirements to code and test results.
+* **Tickets / Tasks:** Track milestones, test tasks, and bug fixes in [GitHub Issues](https://github.com/L-Suri/pyplay-ai-triage/issues) labeled by day and layer (for example, `day-6`, `api`, `ui`, `docs`).
+* **Board View:** Organize work across `Backlog`, `In Progress`, `In Review / Testing`, and `Done` on [GitHub Projects](https://github.com/L-Suri/pyplay-ai-triage/projects).
+* **Commit Traceability:** Reference issue numbers (such as `Closes #1`) in commit messages or PRs so reviewers can trace requirements to code and test results.
